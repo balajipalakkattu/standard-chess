@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a24">
+    <title>Chess — Your board, your move</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" defer></script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Chess home">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>OPENING MOVE</span>
+        </a>
+        <span class="header-note">A little strategy goes a long way.</span>
+      </header>
+
+      <section class="lobby" id="lobby">
+        <div class="lobby-content">
+          <p class="eyebrow" id="lobbyEyebrow">YOUR BOARD, YOUR MOVE</p>
+          <h1 id="lobbyTitle">Good games start here.</h1>
+          <p class="lobby-description" id="lobbyDescription">
+            Play a quick game together at the same screen, or send a friend an invite link.
+          </p>
+
+          <label class="field-label" for="playerName">Your name</label>
+          <input id="playerName" class="text-field" maxlength="24" autocomplete="nickname" placeholder="e.g. Alex">
+
+          <div class="lobby-actions" id="createActions">
+            <button class="button button-primary" id="createRemote" type="button">Create an invite link <span aria-hidden="true">↗</span></button>
+            <button class="button button-secondary" id="startLocal" type="button">Play locally</button>
+          </div>
+
+          <div class="join-actions" id="joinActions">
+            <label class="field-label" for="roomCode">Have an invite code?</label>
+            <div class="join-row">
+              <input id="roomCode" class="text-field" maxlength="32" autocomplete="off" placeholder="Paste invite code">
+              <button class="button button-secondary" id="joinRemote" type="button">Join game</button>
+            </div>
+          </div>
+          <p class="feedback" id="lobbyFeedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="lobby-art" aria-hidden="true"></div>
+      </section>
+
+      <section class="game-layout hidden" id="game">
+        <div class="board-column">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow" id="gameMode">YOUR GAME</p>
+              <h1 id="gameTitle">The board is yours.</h1>
+            </div>
+            <a class="quiet-link" href="/">New game</a>
+          </div>
+          <div class="player-bar" id="opponentBar"></div>
+          <div class="board-frame">
+            <div class="chessboard" id="chessboard" role="grid" aria-label="Chess board"></div>
+          </div>
+          <div class="player-bar player-bar-bottom" id="youBar"></div>
+        </div>
+
+        <aside class="game-sidebar">
+          <div class="sidebar-card">
+            <p class="eyebrow">GAME STATUS</p>
+            <p class="game-status" id="gameStatus" role="status" aria-live="polite">Connecting…</p>
+            <p class="turn-message" id="turnMessage"></p>
+            <div class="share-panel hidden" id="sharePanel">
+              <label class="field-label" for="inviteUrl">INVITE LINK</label>
+              <div class="share-row">
+                <input id="inviteUrl" class="text-field" readonly>
+                <button class="icon-button" id="copyInvite" type="button" aria-label="Copy invite link">⧉</button>
+              </div>
+              <p class="share-hint" id="shareHint">Send this link to your opponent.</p>
+            </div>
+          </div>
+          <div class="sidebar-card move-card">
+            <p class="eyebrow">LAST MOVE</p>
+            <p class="last-move" id="lastMove">The first move is yours.</p>
+          </div>
+          <p class="sidebar-footnote">Moves are checked by the server. No account needed.</p>
+        </aside>
+      </section>
+    </main>
+
+    <dialog class="promotion-dialog" id="promotionDialog">
+      <p class="eyebrow">PROMOTE YOUR PAWN</p>
+      <div class="promotion-options">
+        <button type="button" data-promotion="q" aria-label="Promote to queen">♛</button>
+        <button type="button" data-promotion="r" aria-label="Promote to rook">♜</button>
+        <button type="button" data-promotion="b" aria-label="Promote to bishop">♝</button>
+        <button type="button" data-promotion="n" aria-label="Promote to knight">♞</button>
+      </div>
+    </dialog>
+  </body>
+</html>
